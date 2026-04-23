@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Kelompok 1 - XI TKJ 1 | Profil Anggota</title>
+  <!-- Google Fonts: Inter modern & rapi -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (ikon gratis) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(125deg, #eef2ff 0%, #e0e8fc 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1.2rem;
+    }
+
+    /* Kartu utama dengan nuansa modern & bersih */
+    .kelompok-card {
+      max-width: 880px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(2px);
+      border-radius: 2.5rem;
+      box-shadow: 0 30px 45px -20px rgba(0, 0, 0, 0.3), 0 8px 20px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      transition: transform 0.2s ease;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    .kelompok-card:hover {
+      transform: scale(1.005);
+    }
+
+    /* Header / bagian atas dengan identitas kelas & kelompok */
+    .header-group {
+      background: linear-gradient(115deg, #0f2b4d, #1a3a62);
+      padding: 1.8rem 2rem 1.5rem 2rem;
+      color: white;
+      text-align: center;
+      border-bottom-left-radius: 1.5rem;
+      border-bottom-right-radius: 1.5rem;
+    }
+
+    .kelas-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(5px);
+      padding: 0.3rem 1.2rem;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      margin-bottom: 1rem;
+    }
+
+    .kelas-badge i {
+      margin-right: 6px;
+      font-size: 0.8rem;
+    }
+
+    .header-group h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .header-group h1 i {
+      background: rgba(255,255,255,0.2);
+      padding: 8px;
+      border-radius: 50%;
+      font-size: 1.6rem;
+    }
+
+    .sub-greeting {
+      margin-top: 0.6rem;
+      font-size: 0.95rem;
+      font-weight: 400;
+      opacity: 0.9;
+    }
+
+    /* Wrapper konten anggota */
+    .members-container {
+      padding: 2rem 2rem 2rem 2rem;
+    }
+
+    /* Judul daftar anggota */
+    .list-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid #e3ecf5;
+      padding-bottom: 0.6rem;
+    }
+
+    .list-header h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #102a44;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .total-member {
+      background: #eef3fc;
+      padding: 0.2rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #1e4a76;
+    }
+
+    /* Daftar anggota dengan layout rapi */
+    .member-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .member-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: white;
+      border-radius: 1.5rem;
+      padding: 0.9rem 1.2rem;
+      transition: all 0.25s;
+      border: 1px solid #eef2fa;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    }
+
+    .member-row:hover {
+      background: #fefefe;
+      border-color: #c7d9f0;
+      box-shadow: 0 12px 18px -12px rgba(15, 43, 77, 0.12);
+      transform: translateX(5px);
+    }
+
+    /* Lingkaran nomor urut (1-5) */
+    .absen-circle {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(145deg, #eef3fc, #e4edf8);
+      border-radius: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #0f2b4d;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.7), 0 2px 5px rgba(0,0,0,0.02);
+    }
+
+    .absen-circle small {
+      font-size: 0.6rem;
+      font-weight: 500;
+      color: #3e6a97;
+      margin-top: 2px;
+    }
+
+    /* Informasi nama + nomor absen */
+    .member-details {
+      flex: 1;
+    }
+
+    .member-name-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+      column-gap: 15px;
+    }
+
+    .full-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0c2a48;
+      letter-spacing: -0.2px;
+    }
+
+    .absen-number {
+      background: #eef2ff;
+      border-radius: 24px;
+      padding: 0.2rem 0.7rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #1d4e89;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .absen-number i {
+      font-size: 0.65rem;
+    }
+
+    /* Hapus semua member-note / tulisan tambahan di bawah nama, tidak ditampilkan */
+    /* ikon tambahan */
+    .icon-arrow {
+      color: #b9ceec;
+      font-size: 0.8rem;
+      transition: 0.2s;
+    }
+
+    .member-row:hover .icon-arrow {
+      transform: translateX(3px);
+      color: #2c628f;
+    }
+
+    /* Footer info */
+    .footer-info {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #5d7aa3;
+      border-top: 1px solid #e2ebf5;
+      padding-top: 1.2rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-info span i {
+      margin-right: 4px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .header-group h1 {
+        font-size: 1.5rem;
+      }
+      .full-name {
+        font-size: 1rem;
+      }
+      .absen-circle {
+        width: 45px;
+        height: 45px;
+        font-size: 1rem;
+      }
+      .member-row {
+        padding: 0.7rem 1rem;
+      }
+      .members-container {
+        padding: 1.5rem;
+      }
+      .list-header h2 {
+        font-size: 1.2rem;
+      }
+    }
+
+    /* Animasi fade in untuk member */
+    @keyframes fadeSlide {
+      0% {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .member-row {
+      animation: fadeSlide 0.3s ease forwards;
+      opacity: 0;
+    }
+    .member-row:nth-child(1) { animation-delay: 0.03s; }
+    .member-row:nth-child(2) { animation-delay: 0.07s; }
+    .member-row:nth-child(3) { animation-delay: 0.11s; }
+    .member-row:nth-child(4) { animation-delay: 0.15s; }
+    .member-row:nth-child(5) { animation-delay: 0.19s; }
+  </style>
+</head>
+<body>
+
+<div class="kelompok-card">
+  <div class="header-group">
+    <div class="kelas-badge">
+      <i class="fas fa-graduation-cap"></i> KELAS XI TKJ 1
+    </div>
+    <h1>
+      <i class="fas fa-users"></i> 
+      halo kami dari kelompok 1
+    </h1>
+    <div class="sub-greeting">
+      <i class="fas fa-hand-peace"></i> Semangat kolaborasi & kreativitas
+    </div>
+  </div>
+
+  <div class="members-container">
+    <div class="list-header">
+      <h2><i class="fas fa-id-card"></i> Daftar Anggota</h2>
+      <div class="total-member"><i class="fas fa-user-check"></i> 5 Anggota Aktif</div>
+    </div>
+
+    <div class="member-list">
+      <!-- 1. Akma puji ashari (4) -->
+      <div class="member-row">
+        <div class="absen-circle">
+          1
+          <small>#</small>
+        </div>
+        <div class="member-details">
+          <div class="member-name-line">
+            <span class="full-name">Akma Puji Ashari</span>
+            <span class="absen-number"><i class="fas fa-hashtag"></i> Nomor Absen 4</span>
+          </div>
+          <!-- Tidak ada tulisan tambahan di bawah nama -->
+        </div>
+        <i class="fas fa-chevron-right icon-arrow"></i>
+      </div>
+
+      <!-- 2. Alfathur azzarqi (5) -->
+      <div class="member-row">
+        <div class="absen-circle">
+          2
+          <small>#</small>
+        </div>
+        <div class="member-details">
+          <div class="member-name-line">
+            <span class="full-name">Alfathur Azzarqi</span>
+            <span class="absen-number"><i class="fas fa-hashtag"></i> Nomor Absen 5</span>
+          </div>
+        </div>
+        <i class="fas fa-chevron-right icon-arrow"></i>
+      </div>
+
+      <!-- 3. evan cristianto (17) (nama tetap seperti ejaan asli: evan) -->
+      <div class="member-row">
+        <div class="absen-circle">
+          3
+          <small>#</small>
+        </div>
+        <div class="member-details">
+          <div class="member-name-line">
+            <span class="full-name">evan Cristianto</span>
+            <span class="absen-number"><i class="fas fa-hashtag"></i> Nomor Absen 17</span>
+          </div>
+        </div>
+        <i class="fas fa-chevron-right icon-arrow"></i>
+      </div>
+
+      <!-- 4. Faicha melody fiola (18) -->
+      <div class="member-row">
+        <div class="absen-circle">
+          4
+          <small>#</small>
+        </div>
+        <div class="member-details">
+          <div class="member-name-line">
+            <span class="full-name">Faicha Melody Fiola</span>
+            <span class="absen-number"><i class="fas fa-hashtag"></i> Nomor Absen 18</span>
+          </div>
+        </div>
+        <i class="fas fa-chevron-right icon-arrow"></i>
+      </div>
+
+      <!-- 5. lisa fitri oktafiana (34) -->
+      <div class="member-row">
+        <div class="absen-circle">
+          5
+          <small>#</small>
+        </div>
+        <div class="member-details">
+          <div class="member-name-line">
+            <span class="full-name">Lisa Fitri Oktafiana</span>
+            <span class="absen-number"><i class="fas fa-hashtag"></i> Nomor Absen 34</span>
+          </div>
+        </div>
+        <i class="fas fa-chevron-right icon-arrow"></i>
+      </div>
+    </div>
+
+    <div class="footer-info">
+      <span><i class="fas fa-people-arrows"></i> Kelompok 1 - XI TKJ 1</span>
+      <span><i class="fas fa-check-circle"></i> Kompak & Berprestasi</span>
+      <span><i class="fas fa-calendar-alt"></i> 2026</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Sapaan ramah di console (tidak mengganggu tampilan)
+  (function() {
+    const anggotaDetail = [
+      "Akma Puji Ashari (Absen 4)",
+      "Alfathur Azzarqi (Absen 5)",
+      "evan Cristianto (Absen 17)",
+      "Faicha Melody Fiola (Absen 18)",
+      "Lisa Fitri Oktafiana (Absen 34)"
+    ];
+    console.log("%c👋 HALO KELOMPOK 1 - XI TKJ 1", "color: #0f2b4d; font-size: 14px; font-weight: bold; background: #e9f0fe; padding: 3px 6px; border-radius: 8px");
+    console.log("Anggota tim:", anggotaDetail.join(" | "));
+    console.log("Semangat belajar & berkarya! 🚀");
+  })();
+</script>
+</body>
+</html>
